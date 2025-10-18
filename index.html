@@ -1,0 +1,253 @@
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7888bd16ec45fa4d2bca8544d3b1c193',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7888bd16ec45fa4d2bca8544d3b1c193/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Dhanteras Wishes</title>
+    <style>
+        /* --- CSS Styling --- */
+        @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Hind', sans-serif;
+            background: linear-gradient(45deg, #2c3e50, #1a252f);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1,
+        h2 {
+            font-weight: 700;
+            color: #FFD700;
+            /* Gold color */
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* --- Text Glow Animation --- */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px #FFB300;
+            }
+
+            to {
+                text-shadow: 0 0 20px #FFD700, 0 0 30px #FFB300, 0 0 40px #FF8C00;
+            }
+        }
+
+        .greeting-image {
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-top: 20px;
+        }
+
+        .name-input {
+            width: calc(100% - 22px);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #FFD700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .name-input::placeholder {
+            color: #ccc;
+        }
+
+        .share-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #FFA500;
+            /* Orange color */
+            color: #2c3e50;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .share-button:hover {
+            background-color: #FFC107;
+            transform: scale(1.05);
+        }
+
+        #greetingDisplay {
+            display: none;
+            /* Initially hidden */
+        }
+
+        #greetingMessage {
+            font-size: 1.5em;
+            word-wrap: break-word;
+        }
+
+        #shareFallback {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        #shareFallback input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            background: #333;
+            color: #FFD700;
+            border: 1px solid #FFD700;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- This will be shown when someone receives the link -->
+        <div id="greetingDisplay">
+            <h1 id="greetingTitle">Happy Dhanteras!</h1>
+            <!-- ======== अपनी GIF इमेज का लिंक यहाँ बदलें ======== -->
+            <img src="https://i.pinimg.com/originals/1a/05/21/1a0521e4999f8d53a9d3d3a77d130a0d.gif" alt="Happy Dhanteras" class="greeting-image">
+            <h2 id="greetingMessage"></h2>
+        </div>
+
+        <!-- This is the form to create a new greeting link -->
+        <div id="nameForm">
+            <h1>Happy Dhanteras</h1>
+            <!-- ======== अपनी GIF इमेज का लिंक यहाँ भी बदलें ======== -->
+            <img src="https://i.pinimg.com/originals/1a/05/21/1a0521e4999f8d53a9d3d3a77d130a0d.gif" alt="Happy Dhanteras" class="greeting-image">
+            <p>अपने दोस्तों और परिवार को शुभकामनाएँ भेजें।</p>
+            <div class="input-group">
+                <input type="text" id="senderName" class="name-input" placeholder="यहाँ अपना नाम लिखें..." required>
+                <button id="generateBtn" class="share-button">शुभकामनाएं बनाएं और शेयर करें</button>
+            </div>
+            <div id="shareFallback"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- JavaScript Logic ---
+
+        window.onload = function() {
+            // URL से 'from' पैरामीटर को चेक करें
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('from');
+
+            const nameForm = document.getElementById('nameForm');
+            const greetingDisplay = document.getElementById('greetingDisplay');
+            const greetingMessage = document.getElementById('greetingMessage');
+
+            if (fromName) {
+                // अगर URL में नाम है, तो ग्रीटिंग दिखाएं
+                const sender = decodeURIComponent(fromName);
+                greetingMessage.innerText = `आपको "${sender}" की तरफ से धनतेरस की हार्दिक शुभकामनाएँ!`;
+
+                // नाम लिखने वाला फॉर्म छिपाएं और ग्रीटिंग दिखाएं
+                nameForm.style.display = 'none';
+                greetingDisplay.style.display = 'block';
+
+                // रिसीवर को भी अपना लिंक बनाने का विकल्प दें
+                const createOwnLink = document.createElement('a');
+                createOwnLink.href = window.location.href.split('?')[0];
+                createOwnLink.innerText = 'आप भी अपनी शुभकामनाएं बनाएं';
+                createOwnLink.style.color = '#FFA500';
+                createOwnLink.style.display = 'block';
+                createOwnLink.style.marginTop = '20px';
+                greetingDisplay.appendChild(createOwnLink);
+
+            } else {
+                // अगर URL में नाम नहीं है, तो नाम लिखने वाला फॉर्म दिखाएं
+                nameForm.style.display = 'block';
+                greetingDisplay.style.display = 'none';
+            }
+        };
+
+        // बटन पर क्लिक करने का इवेंट
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const nameInput = document.getElementById('senderName');
+            const senderName = nameInput.value.trim();
+
+            if (senderName === '') {
+                alert('कृपया अपना नाम दर्ज करें।');
+                return;
+            }
+
+            // बेस URL (बिना किसी पैरामीटर के)
+            const baseUrl = window.location.href.split('?')[0];
+            // शेयर करने के लिए नया URL बनाएं
+            const shareUrl = `${baseUrl}?from=${encodeURIComponent(senderName)}`;
+
+            const shareData = {
+                title: 'Happy Dhanteras!',
+                text: `आपको "${senderName}" की तरफ से धनतेरस की हार्दिक शुभकामनाएँ! ✨\n`,
+                url: shareUrl
+            };
+
+            // Web Share API का उपयोग करें (मोबाइल के लिए)
+            if (navigator.share) {
+                navigator.share(shareData)
+                    .then(() => console.log('Successfully shared'))
+                    .catch((error) => console.log('Error sharing:', error));
+            } else {
+                // अगर ब्राउज़र शेयर API को सपोर्ट नहीं करता है (जैसे डेस्कटॉप)
+                const fallback = document.getElementById('shareFallback');
+                fallback.innerHTML = `
+                    <p>नीचे दिए गए लिंक को कॉपी करके शेयर करें:</p>
+                    <input type="text" value="${shareUrl}" readonly onclick="this.select()">
+                `;
+                fallback.querySelector('input').select();
+                alert('आपका लिंक तैयार है! इसे कॉपी करके शेयर करें।');
+            }
+        });
+    </script>
+</body>
+
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7888bd16ec45fa4d2bca8544d3b1c193',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7888bd16ec45fa4d2bca8544d3b1c193/invoke.js"></script>
